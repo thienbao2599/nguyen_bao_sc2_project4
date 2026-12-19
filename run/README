@@ -1,0 +1,14 @@
+Run the program using:
+./run/epidemic < run/input.dat > run/output.dat
+
+You can change the simulation parameters in input.dat
+The results are saved on output.dat
+
+To create the grid configuration used in the report:
+echo "30 450 1000 0.3 0.01 5 0" | ./run/epidemic
+
+To plot:
+python3 src/plot.py
+
+The figures will be saved in the run folder.
+Need Python3, Numpy and Matplotlib for plotting

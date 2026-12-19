@@ -1,0 +1,3 @@
+Complie the program from the main.cpp using:
+g++ -Wall src/main.cpp src/simulation.cpp -o run/epidemic
+
