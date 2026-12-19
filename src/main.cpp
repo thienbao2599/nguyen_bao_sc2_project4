@@ -17,6 +17,16 @@ int main(){
     std::cin >> N >> M >> steps;
     std::cin >> pc >> ph;
     std::cin >> initial_sick >> initial_immune;
+    
+    //Check input parameters
+    if(!std::cin || N <= 0 || M <= 0 || steps < 0 ||
+        pc < 0 || pc > 1 || ph < 0 || ph > 1 ||
+        initial_sick < 0 || initial_immune < 0 ||
+        initial_sick > M || initial_immune > M - initial_sick){
+
+        std::cerr << "Invalid input parameters\n";
+        return 1;
+    }
 
     //1 = healthy, 2 = sick, 3 = immune
     //Store positions and health status of all walkers
@@ -68,7 +78,6 @@ int main(){
         update_status(x, y, status, M, pc, ph, generator);
 
 
-    //Save grid configuration at timestep 50
     if(t == 50){
 
         std::ofstream grid("run/grid.dat");
