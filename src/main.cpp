@@ -1,6 +1,8 @@
 #include <iostream>
 #include <vector>
 #include <random>
+#include <fstream>
+#include "simulation.h"
 
 int main(){
     
@@ -36,9 +38,7 @@ int main(){
     //This will define random distributions for positions, directions and proabilities
     std::mt19937 generator(42);
     std::uniform_int_distribution<int> position(0, N - 1);
-    std::uniform_int_distribution<int> direction(0, 4);
-    std::uniform_real_distribution<double> probability(0.0, 1.0);
-
+    
 
 
     //Get random intial positions
@@ -63,63 +63,21 @@ int main(){
     //main simulation loop
     for(int t = 1; t <= steps; t++){
 
+        move_walkers(x, y, N, M, generator);
+
+        update_status(x, y, status, M, pc, ph, generator);
 
 
-        for(int i = 0; i < M; i++){
+    //Save grid configuration at timestep 50
+    if(t == 50){
 
-            int d = direction(generator);
-
-            if(d == 1){
-                x[i] = (x[i] + 1) % N;
-            }
-
-            if(d == 2){
-                x[i] = (x[i] - 1 + N) % N;
-            }
-
-            if(d == 3){
-                y[i] = (y[i] + 1) % N;
-            }
-
-            if(d == 4){
-                y[i] = (y[i] - 1 + N) % N;
-            }
-        }
-
-    //update health status
-        std::vector<int> new_status = status;
-
+        std::ofstream grid("run/grid.dat");
 
         for(int i = 0; i < M; i++){
-
-            if(status[i] == 1){
-
-                for(int j = 0; j < M; j++){
-
-                    if(status[j] == 2 && x[i] == x[j] && y[i] == y[j]){
-
-                        if(probability(generator) < pc){
-                            new_status[i] = 2;
-                        }
-
-                        break;
-                    }
-                }
-            }   
+            grid << x[i] << " " << y[i] << " "
+                 << status[i] << "\n";
         }
-
-    
-        for(int i = 0; i < M; i++){
-
-            if(status[i] == 2){
-
-                if(probability(generator) < ph){
-                    new_status[i] = 3;
-                }
-            }
-        }
-        status = new_status;
-
+    }
 
 
     //reset counters
